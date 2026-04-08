@@ -1,0 +1,1192 @@
+PROJECT OVERVIEW FOR DEVELOPERS
+What is This Project?
+RealEstate Nepal is a coin-based property listing marketplace that simplifies real estate transactions in Nepal by treating all users equally and using a virtual currency (coins) for platform actions.
+
+CORE CONCEPT EXPLAINED
+The Big Picture
+Think of it like this:
+Traditional Real Estate Platforms:
+❌ Complex: Separate buyer/seller accounts
+❌ Expensive: Monthly subscriptions
+❌ Confusing: Different dashboards for different roles
+❌ Limited: Fixed packages
+
+Our Platform:
+✅ Simple: Everyone is just a "User"
+✅ Affordable: Pay-per-use with coins
+✅ Unified: One dashboard for everything
+✅ Flexible: Use coins however you want
+
+HOW IT WORKS - SIMPLE EXPLANATION
+The Coin System (Core Mechanism)
+1. Users Buy Coins
+User pays money (NPR) → Gets coins → Uses coins for actions
+Example:
+
+Ramesh pays NPR 200 via Esewa
+He gets 25 coins (20 base + 5 bonus)
+Now he can use those 25 coins for ANY platform action
+
+2. Coins Are Used For Everything
+ACTIONS & THEIR COIN COST:
+┌─────────────────────────────────────────┐
+│ ACTION                    COST          │
+├─────────────────────────────────────────┤
+│ List a property           5 coins       │
+│ View property details     2 coins       │
+│ Contact owner            3 coins       │
+│ Boost property           10-20 coins   │
+│ Edit property            2 coins       │
+│ Refresh listing          3 coins       │
+└─────────────────────────────────────────┘
+3. No Fixed Roles
+TRADITIONAL PLATFORMS:
+User registers → Chooses "Buyer" OR "Seller"
+└── Locked into that role
+
+OUR PLATFORM:
+User registers → Gets full access to everything
+├── Want to sell? List properties (5 coins each)
+├── Want to buy? View properties (2 coins each)
+└── Want both? Do both! (Same coin wallet)
+
+THE USER JOURNEY - STEP BY STEP
+Scenario 1: Sita Wants to Sell Her Apartment
+Step 1: Registration
+1. Sita visits website
+2. Clicks "Sign Up"
+3. Enters: Name, Email, Phone, Password
+4. Receives OTP → Verifies
+5. Account created ✅
+6. Gets 5 FREE welcome coins 🎁
+Step 2: Listing Property
+1. Sita goes to Dashboard
+2. Clicks "Add Property"
+3. System checks: "You need 5 coins to list"
+4. Sita has 5 coins → Proceeds ✅
+5. Fills form:
+   - Type: Apartment
+   - Details: 2BHK, 1200 sqft, 3rd floor
+   - Location: Baneshwor, Kathmandu
+   - Price: NPR 75,00,000
+   - Photos: Uploads 8 images
+   - Contact: Her phone number
+6. Reviews preview
+7. Clicks "Submit" → 5 coins deducted
+8. Property goes to admin for approval
+Step 3: Approval & Going Live
+1. Admin reviews in 24-48 hours
+2. Admin approves ✅
+3. Sita gets notification
+4. Property is now LIVE on platform
+5. Sita's coin balance: 0 coins
+Step 4: Boosting Property
+1. Sita wants more visibility
+2. Goes to "My Properties"
+3. Clicks "Boost" on her listing
+4. Problem: She has 0 coins ❌
+5. Clicks "Buy Coins"
+6. Selects: Standard Pack (25 coins for NPR 200)
+7. Pays via Esewa
+8. Gets 25 coins instantly ✅
+9. Returns to property
+10. Selects "Featured Boost" (15 coins)
+11. Confirms → 15 coins deducted
+12. Property now shows in "Featured" section
+13. Gets 5x more views 📈
+14. Remaining coins: 10
+
+Scenario 2: Ramesh Wants to Buy an Apartment
+Step 1: Registration
+(Same as Sita - gets 5 free coins)
+Step 2: Browsing Properties
+1. Ramesh visits homepage
+2. Uses search:
+   - Type: Apartment
+   - Location: Kathmandu
+   - Price: 50L - 1Cr
+3. Sees 50 results (FREE to browse)
+4. Clicks on property cards
+5. Sees preview info (FREE):
+   - Title
+   - General location
+   - Price
+   - Basic features
+   - 1-2 photos
+6. Saves 5 properties to favorites (FREE)
+Step 3: Viewing Full Details
+1. Ramesh finds interesting property
+2. Clicks "View Full Details"
+3. System asks: "This costs 2 coins"
+4. Ramesh has 5 coins → Confirms ✅
+5. Gets access to:
+   - All 8 photos
+   - Exact address with map
+   - Full specifications
+   - Owner contact (hidden)
+6. 2 coins deducted → Balance: 3 coins
+7. Views 1 more property → 2 coins deducted
+8. Balance: 1 coin
+Step 4: Contacting Owner
+1. Ramesh decides on Sita's apartment
+2. Clicks "Contact Owner"
+3. System says: "3 coins needed"
+4. He has 1 coin ❌
+5. Buys 10 coins (NPR 100)
+6. Balance: 11 coins ✅
+7. Clicks "Contact Owner" → 3 coins deducted
+8. Gets:
+   - Sita's phone: 981-2345678
+   - WhatsApp button
+   - Email option
+9. Calls Sita directly
+10. They arrange property visit
+11. Remaining coins: 8
+
+Scenario 3: Agent Lists Multiple Properties
+Step 1: Registration
+(Same - no special "Agent" account)
+Step 2: Bulk Planning
+1. Agent has 10 properties to list
+2. Calculation: 10 × 5 coins = 50 coins needed
+3. Buys Enterprise Pack:
+   - 120 coins for NPR 600
+4. Gets coins immediately
+Step 3: Listing Properties
+1. Lists property #1 → 5 coins deducted (115 left)
+2. Lists property #2 → 5 coins deducted (110 left)
+3. Lists property #3 → 5 coins deducted (105 left)
+... continues
+10. Lists property #10 → 5 coins deducted (70 left)
+Step 4: Boosting Important Listings
+1. Boosts 2 premium properties:
+   - Property A: Premium Boost (20 coins)
+   - Property B: Featured Boost (15 coins)
+2. Total spent: 35 coins
+3. Remaining: 35 coins
+4. Saves for future use
+
+TECHNICAL WORKFLOW - HOW THE SYSTEM PROCESSES THIS
+Workflow 1: User Registration
+FRONTEND                    BACKEND                     DATABASE
+────────                    ───────                     ────────
+
+[Register Form]
+├── Name
+├── Email
+├── Phone
+└── Password
+     │
+     │ POST /api/auth/register
+     ├──────────────────────►
+                             [Validate Data]
+                             ├── Check email unique
+                             ├── Check phone unique
+                             ├── Hash password
+                             └── Generate OTP
+                                      │
+                                      ▼
+                             [Create User Record]
+                             ├── user_id: 12345
+                             ├── email: user@email.com
+                             ├── phone: 9812345678
+                             ├── password_hash: $2b$10...
+                             ├── coin_balance: 5
+                             ├── otp: 123456
+                             └── otp_expires: +10min
+                                      │
+                                      ├──────────►  INSERT INTO users
+                                      │
+                             [Send OTP]              [User Created]
+                             ├── Via SMS                   │
+                             └── Via Email                 │
+                                      │                    │
+     ◄────────────────────────┘                           │
+     Response: {                                          │
+       success: true,                                     │
+       message: "OTP sent",                               │
+       userId: 12345                                      │
+     }                                                    │
+     │                                                    │
+     ▼                                                    │
+[OTP Verification Screen]                                │
+     │                                                    │
+     │ POST /api/auth/verify-otp                         │
+     ├──────────────────────►                            │
+     {                                                    │
+       userId: 12345,                                     │
+       otp: "123456"                                      │
+     }                                                    │
+                             [Verify OTP]                │
+                             ├── Check OTP matches        │
+                             ├── Check not expired        │
+                             └── Mark verified            │
+                                      │                    │
+                                      ├──────────►  UPDATE users
+                                      │            SET email_verified = true
+                                      │                    │
+                             [Create Coin Transaction]    │
+                             ├── Type: bonus              │
+                             ├── Amount: +5               │
+                             └── Description: "Welcome"   │
+                                      │                    │
+                                      ├──────────►  INSERT INTO 
+                                                   coin_transactions
+                                      │
+     ◄────────────────────────┘
+     Response: {
+       success: true,
+       token: "jwt_token...",
+       user: { ... },
+       coinBalance: 5
+     }
+     │
+     ▼
+[Redirect to Dashboard]
+
+Workflow 2: Listing a Property
+FRONTEND                    BACKEND                     DATABASE
+────────                    ───────                     ────────
+
+[User Dashboard]
+└── Click "Add Property"
+     │
+     ▼
+[Check Coin Balance]
+     │ GET /api/user/coins
+     ├──────────────────────►
+                             [Get User Coins]
+                                      │
+                                      ├──────────► SELECT coin_balance
+                                      │            FROM users
+                                      │            WHERE user_id = 12345
+     ◄────────────────────────┘
+     {
+       coinBalance: 5,
+       required: 5,
+       canProceed: true ✅
+     }
+     │
+     ▼
+[Property Form]
+├── Step 1: Basic Info
+│   ├── Title: "2BHK Apartment"
+│   ├── Type: Apartment
+│   └── Description: "..."
+│
+├── Step 2: Location
+│   ├── Province: Bagmati
+│   ├── District: Kathmandu
+│   └── Area: Baneshwor
+│
+├── Step 3: Specifications
+│   ├── Bedrooms: 2
+│   ├── Bathrooms: 2
+│   ├── Area: 1200 sqft
+│   └── Features: [parking, lift, water_24_7]
+│
+├── Step 4: Pricing
+│   ├── Price: 7500000
+│   └── Negotiable: Yes
+│
+├── Step 5: Images
+│   ├── Upload 8 images
+│   └── Select thumbnail
+│
+└── Step 6: Preview & Submit
+     │
+     │ POST /api/properties/create
+     ├──────────────────────►
+     {
+       title: "2BHK Apartment",
+       propertyType: "apartment",
+       location: { ... },
+       specifications: { ... },
+       price: 7500000,
+       images: [base64_image_1, ...],
+       contact: { ... }
+     }
+                             [Validate Data]
+                             ├── Check required fields
+                             ├── Validate location
+                             ├── Check image count (3-15)
+                             └── Verify coin balance
+                                      │
+                                      ├──────────► SELECT coin_balance
+                                      │            FROM users
+                                      │            WHERE user_id = 12345
+                                      │
+                             [Upload Images to S3]
+                             ├── Upload image 1 → URL 1
+                             ├── Upload image 2 → URL 2
+                             ...
+                             └── Get all image URLs
+                                      │
+                             [Create Property Record]
+                             ├── property_id: 101
+                             ├── user_id: 12345
+                             ├── title: "2BHK Apartment"
+                             ├── status: "pending"
+                             └── specifications: JSON
+                                      │
+                                      ├──────────► INSERT INTO properties
+                                      │            (...values...)
+                                      │
+                             [Insert Property Images]
+                                      │
+                                      ├──────────► INSERT INTO 
+                                      │            property_images
+                                      │            (property_id, image_url)
+                                      │
+                             [Deduct Coins]
+                             ├── Current: 5 coins
+                             ├── Deduct: 5 coins
+                             └── New Balance: 0 coins
+                                      │
+                                      ├──────────► UPDATE users
+                                      │            SET coin_balance = 0
+                                      │            WHERE user_id = 12345
+                                      │
+                             [Create Transaction Record]
+                                      │
+                                      ├──────────► INSERT INTO 
+                                      │            coin_transactions
+                                      │            (user_id, type: 'spent',
+                                      │             amount: -5,
+                                      │             related_type: 'property_list',
+                                      │             related_id: 101)
+                                      │
+                             [Send Notification]
+                             ├── To User: "Property submitted"
+                             └── To Admin: "New property pending"
+                                      │
+                                      ├──────────► INSERT INTO notifications
+                                      │
+     ◄────────────────────────┘
+     {
+       success: true,
+       propertyId: 101,
+       message: "Property submitted for approval",
+       coinBalance: 0
+     }
+     │
+     ▼
+[Success Screen]
+└── "Property submitted! We'll review within 24-48 hours"
+
+Workflow 3: Viewing Property Details
+FRONTEND                    BACKEND                     DATABASE
+────────                    ───────                     ────────
+
+[Browse Properties Page]
+└── Search Results (FREE)
+     ├── Property Card 1 (Preview)
+     ├── Property Card 2 (Preview)
+     └── Property Card 3 (Preview)
+          │
+          └── Click "View Full Details"
+               │
+               ▼
+[Confirm Modal]
+"This will cost 2 coins. Proceed?"
+     │
+     │ POST /api/properties/101/view
+     ├──────────────────────►
+     {
+       propertyId: 101,
+       userId: 12345
+     }
+                             [Check Already Viewed]
+                                      │
+                                      ├──────────► SELECT * FROM 
+                                      │            property_views
+                                      │            WHERE property_id = 101
+                                      │            AND viewer_user_id = 12345
+                                      │
+                             If exists:
+                             └── Return cached data (FREE)
+                             
+                             If NOT exists:
+                             [Verify Coin Balance]
+                                      │
+                                      ├──────────► SELECT coin_balance
+                                      │            FROM users
+                                      │            WHERE user_id = 12345
+                                      │
+                             Balance: 5 coins ✅
+                             
+                             [Get Full Property Data]
+                                      │
+                                      ├──────────► SELECT p.*, 
+                                      │            array_agg(pi.image_url)
+                                      │            FROM properties p
+                                      │            JOIN property_images pi
+                                      │            WHERE p.property_id = 101
+                                      │
+                             [Deduct Coins]
+                                      │
+                                      ├──────────► UPDATE users
+                                      │            SET coin_balance = 
+                                      │            coin_balance - 2
+                                      │            WHERE user_id = 12345
+                                      │
+                             [Record View]
+                                      │
+                                      ├──────────► INSERT INTO 
+                                      │            property_views
+                                      │            (property_id: 101,
+                                      │             viewer_user_id: 12345,
+                                      │             coins_spent: 2)
+                                      │
+                             [Update Property Stats]
+                                      │
+                                      ├──────────► UPDATE properties
+                                      │            SET view_count = 
+                                      │            view_count + 1
+                                      │            WHERE property_id = 101
+                                      │
+                             [Create Transaction]
+                                      │
+                                      ├──────────► INSERT INTO
+                                      │            coin_transactions
+                                      │
+                             [Notify Property Owner]
+                             "Someone viewed your property"
+                                      │
+                                      ├──────────► INSERT INTO notifications
+                                      │
+     ◄────────────────────────┘
+     {
+       success: true,
+       property: {
+         id: 101,
+         title: "2BHK Apartment",
+         allImages: [url1, url2, ...],
+         exactLocation: "Baneshwor, Ward 32",
+         fullSpecs: { ... },
+         contactInfo: {
+           name: "Sita Sharma",
+           phone: "981-XXXXXXX" (still hidden)
+         }
+       },
+       newCoinBalance: 3
+     }
+     │
+     ▼
+[Full Property Details Page]
+├── All 8 images
+├── Complete specifications
+├── Exact location + Map
+└── "Contact Owner" button (costs 3 more coins)
+
+Workflow 4: Coin Purchase (Payment Gateway)
+FRONTEND                    BACKEND                     ESEWA/KHALTI
+────────                    ───────                     ────────────
+
+[Buy Coins Page]
+├── Starter: 10 coins - NPR 100
+├── Standard: 25 coins - NPR 200 ⭐
+├── Premium: 55 coins - NPR 350
+└── Enterprise: 120 coins - NPR 600
+     │
+     └── User selects "Standard Pack"
+          │
+          ▼
+[Payment Method]
+└── Choose: [Esewa] or [Khalti]
+     │
+     └── User selects "Esewa"
+          │
+          │ POST /api/payments/initiate
+          ├──────────────────────►
+          {
+            packageId: "standard",
+            paymentMethod: "esewa",
+            userId: 12345
+          }
+                             [Create Payment Record]
+                             ├── payment_id: P_67890
+                             ├── user_id: 12345
+                             ├── package: "standard"
+                             ├── coins: 25
+                             ├── amount: 200
+                             ├── status: "pending"
+                             └── gateway_ref: "ESW_202602..."
+                                      │
+                                      ├──────────► INSERT INTO
+                                      │            payment_transactions
+                                      │
+                             [Generate Esewa Request]
+                             ├── amount: 200
+                             ├── product_id: P_67890
+                             ├── success_url: /api/payments/verify
+                             └── failure_url: /api/payments/failed
+                                      │
+     ◄────────────────────────┘
+     {
+       redirectUrl: "https://esewa.com.np/...",
+       paymentId: "P_67890"
+     }
+     │
+     │ Redirect to Esewa ──────────────────►
+     ▼
+[Esewa Payment Page]                       [User Authentication]
+                                            ├── Enter Esewa ID
+                                            ├── Enter Password
+                                            └── Enter MPIN
+                                                     │
+                                                     ▼
+                                            [Process Payment]
+                                            ├── Deduct NPR 200
+                                            └── Generate receipt
+                                                     │
+     ◄───────────────────────────────────────────────┘
+     Redirect: /api/payments/verify?ref=ESW_202602...
+     │
+     │ GET /api/payments/verify
+     ├──────────────────────►
+     {
+       ref: "ESW_202602...",
+       oid: "P_67890"
+     }
+                             [Verify with Esewa]
+                                      │
+                                      ├──────────────────────► Verify Payment
+                                      ◄─────────────────────── {
+                                                                 status: "Success"
+                                                               }
+                             [Update Payment Record]
+                                      │
+                                      ├──────────► UPDATE 
+                                      │            payment_transactions
+                                      │            SET status = 'completed',
+                                      │            gateway_transaction_id = '...'
+                                      │
+                             [Credit Coins to User]
+                             ├── Current: 3 coins
+                             ├── Add: 25 coins
+                             └── New: 28 coins
+                                      │
+                                      ├──────────► UPDATE users
+                                      │            SET coin_balance = 
+                                      │            coin_balance + 25,
+                                      │            total_coins_purchased = 
+                                      │            total_coins_purchased + 25
+                                      │
+                             [Create Coin Transaction]
+                                      │
+                                      ├──────────► INSERT INTO
+                                      │            coin_transactions
+                                      │            (user_id: 12345,
+                                      │             type: 'purchase',
+                                      │             amount: +25,
+                                      │             payment_method: 'esewa',
+                                      │             payment_reference: 'ESW...')
+                                      │
+                             [Send Confirmation]
+                             ├── Email receipt
+                             └── SMS confirmation
+                                      │
+                                      ├──────────► INSERT INTO notifications
+                                      │
+     ◄────────────────────────┘
+     Redirect: /dashboard?payment=success
+     │
+     ▼
+[Success Page]
+"Payment successful! 25 coins added to your account"
+Current Balance: 28 coins
+
+ADMIN SIDE - COMPLETE WORKFLOW
+Admin Dashboard Overview
+┌─────────────────────────────────────────────────┐
+│         ADMIN DASHBOARD                         │
+├─────────────────────────────────────────────────┤
+│                                                 │
+│  📊 QUICK STATS                                │
+│  ──────────────────────────────────────────    │
+│  Total Users:           12,543                  │
+│  Active Properties:      4,231                  │
+│  Pending Approvals:         45  ⚠️             │
+│  Today's Revenue:    NPR 45,600                │
+│  Coin Transactions:        234                  │
+│                                                 │
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   │
+│                                                 │
+│  🔔 PENDING ACTIONS                            │
+│  ──────────────────────────────────────────    │
+│  • 45 properties awaiting approval              │
+│  • 3 refund requests                            │
+│  • 12 reported listings                         │
+│  • 5 user verification requests                 │
+│                                                 │
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   │
+│                                                 │
+│  📈 RECENT ACTIVITY                            │
+│  ──────────────────────────────────────────    │
+│  10:30 AM - New property submitted             │
+│  10:15 AM - User purchased 25 coins            │
+│  09:45 AM - Property approved                   │
+│  09:30 AM - New user registration               │
+│                                                 │
+└─────────────────────────────────────────────────┘
+
+Admin Workflow 1: Property Approval
+Technical Flow
+ADMIN DASHBOARD              BACKEND                     DATABASE
+──────────────              ───────                     ────────
+
+[Pending Properties Tab]
+     │
+     │ GET /api/admin/properties/pending
+     ├──────────────────────►
+                             [Fetch Pending Properties]
+                                      │
+                                      ├──────────► SELECT p.*, u.full_name
+                                      │            FROM properties p
+                                      │            JOIN users u
+                                      │            WHERE p.status = 'pending'
+                                      │            ORDER BY created_at DESC
+     ◄────────────────────────┘
+     [
+       {
+         property_id: 101,
+         title: "2BHK Apartment",
+         user: "Sita Sharma",
+         submitted: "2 hours ago",
+         location: "Baneshwor, Kathmandu"
+       },
+       ...
+     ]
+     │
+     ▼
+[Property Review Screen]
+├── Property Details
+│   ├── Title: "2BHK Apartment"
+│   ├── Description: "..."
+│   ├── Location: Full address
+│   ├── Specifications: {...}
+│   └── Images: [img1, img2, ...]
+│
+├── User Info
+│   ├── Name: Sita Sharma
+│   ├── Email: sita@email.com
+│   ├── Phone: 981-2345678
+│   └── Member since: Jan 2025
+│
+└── Admin Actions
+    ├── [Approve] ✅
+    ├── [Reject] ❌
+    └── [Request Changes] 📝
+         │
+         └── Admin clicks "Approve"
+              │
+              │ PUT /api/admin/properties/101/approve
+              ├──────────────────────►
+              {
+                propertyId: 101,
+                adminId: 999,
+                notes: "All details verified"
+              }
+                             [Update Property Status]
+                                      │
+                                      ├──────────► UPDATE properties
+                                      │            SET status = 'approved',
+                                      │            approved_at = NOW(),
+                                      │            approved_by = 999
+                                      │            WHERE property_id = 101
+                                      │
+                             [Log Admin Action]
+                                      │
+                                      ├──────────► INSERT INTO admin_actions
+                                      │            (admin_id: 999,
+                                      │             action_type: 'approve_property',
+                                      │             target_type: 'property',
+                                      │             target_id: 101)
+                                      │
+                             [Notify Property Owner]
+                             "Your property has been approved!"
+                                      │
+                                      ├──────────► INSERT INTO notifications
+                                      │            (user_id: 12345,
+                                      │             type: 'property',
+                                      │             message: 'approved')
+                                      │
+                             [Send Email]
+                             └── Subject: "Property Approved"
+                                 Body: "Your 2BHK Apartment listing
+                                        is now live!"
+                                      │
+     ◄────────────────────────┘
+     {
+       success: true,
+       message: "Property approved successfully"
+     }
+     │
+     ▼
+[Success Message]
+"Property #101 approved and is now live"
+Rejection Flow
+Admin clicks "Reject"
+     │
+     ▼
+[Rejection Modal]
+├── Reason (required):
+│   ⚪ Incomplete information
+│   ⚪ Poor quality images
+│   ⚪ Incorrect pricing
+│   ⚪ Duplicate listing
+│   🔘 Suspicious/Fraud
+│
+└── Additional Notes:
+    "Property images appear to be stock photos.
+     Please upload actual property images."
+     │
+     │ PUT /api/admin/properties/101/reject
+     ├──────────────────────►
+     {
+       propertyId: 101,
+       adminId: 999,
+       reason: "suspicious",
+       notes: "Stock photos detected"
+     }
+                             [Update Property]
+                                      │
+                                      ├──────────► UPDATE properties
+                                      │            SET status = 'rejected',
+                                      │            rejection_reason = '...'
+                                      │
+                             [Refund Coins]
+                             ├── User spent: 5 coins to list
+                             └── Refund: 5 coins
+                                      │
+                                      ├──────────► UPDATE users
+                                      │            SET coin_balance = 
+                                      │            coin_balance + 5
+                                      │
+                             [Create Transaction]
+                                      │
+                                      ├──────────► INSERT INTO
+                                      │            coin_transactions
+                                      │            (type: 'refund',
+                                      │             amount: +5,
+                                      │             description: 'Property rejected')
+                                      │
+                             [Notify User]
+                             "Your property was rejected"
+                                      │
+                                      ├──────────► INSERT INTO notifications
+                                      │
+                             [Send Email with Reason]
+                                      │
+     ◄────────────────────────┘
+     {
+       success: true,
+       message: "Property rejected, 5 coins refunded"
+     }
+
+Admin Workflow 2: User Management
+[Users Management Tab]
+     │
+     │ GET /api/admin/users?page=1&limit=50
+     ├──────────────────────►
+                             [Fetch Users]
+                                      │
+                                      ├──────────► SELECT user_id, full_name,
+                                      │            email, phone, coin_balance,
+                                      │            status, created_at
+                                      │            FROM users
+                                      │            ORDER BY created_at DESC
+                                      │            LIMIT 50 OFFSET 0
+     ◄────────────────────────┘
+     [User List Data]
+     │
+     ▼
+[User Table]
+┌──────────────────────────────────────────────────┐
+│ ID    Name          Email         Coins  Status  │
+├──────────────────────────────────────────────────┤
+│ 12345 Sita Sharma   sita@...      0      Active  │
+│ 12346 Ram Prasad    ram@...       28     Active  │
+│ 12347 Maya Thapa    maya@...      15     Suspended│
+└──────────────────────────────────────────────────┘
+     │
+     └── Admin clicks on user #12347 (Maya Thapa)
+          │
+          ▼
+[User Details Modal]
+├── Basic Info
+│   ├── Name: Maya Thapa
+│   ├── Email: maya@email.com
+│   ├── Phone: 984-7654321
+│   ├── Status: Suspended ⚠️
+│   └── Member since: Dec 2024
+│
+├── Coin Activity
+│   ├── Current Balance: 15 coins
+│   ├── Total Purchased: 50 coins
+│   ├── Total Spent: 35 coins
+│   └── Last Purchase: Jan 28, 2025
+│
+├── Property Activity
+│   ├── Total Listed: 3
+│   ├── Active: 0 (suspended)
+│   ├── Sold: 1
+│   └── Total Views Received: 145
+│
+├── Viewing Activity
+│   ├── Properties Viewed: 12
+│   ├── Saved Favorites: 5
+│   └── Inquiries Sent: 4
+│
+└── Admin Actions
+    ├── [Activate Account] ✅
+    ├── [Keep Suspended] ⏸️
+    ├── [Delete Account] 🗑️
+    └── [Adjust Coins] 💰
+         │
+         └── Admin clicks "Activate Account"
+              │
+              │ PUT /api/admin/users/12347/status
+              ├──────────────────────►
+              {
+                userId: 12347,
+                action: "activate",
+                adminId: 999,
+                reason: "Issue resolved"
+              }
+                             [Update User Status]
+                                      │
+                                      ├──────────► UPDATE users
+                                      │            SET status = 'active'
+                                      │            WHERE user_id = 12347
+                                      │
+                             [Reactivate Properties]
+                                      │
+                                      ├──────────► UPDATE properties
+                                      │            SET status = 'approved'
+                                      │            WHERE user_id = 12347
+                                      │            AND status = 'suspended'
+                                      │
+                             [Log Action]
+                                      │
+                                      ├──────────► INSERT INTO admin_actions
+                                      │
+                             [Notify User]
+                             "Your account has been reactivated"
+                                      │
+                                      ├──────────► INSERT INTO notifications
+                                      │
+     ◄────────────────────────┘
+     {
+       success: true,
+       message: "User account activated"
+     }
+Admin Coin Adjustment
+Admin clicks "Adjust Coins" for user #12345
+     │
+     ▼
+[Coin Adjustment Modal]
+├── Current Balance: 0 coins
+│
+├── Action:
+│   🔘 Add Coins
+│   ⚪ Deduct Coins
+│
+├── Amount: [10] coins
+│
+├── Reason (required):
+│   ⚪ Compensation for bug
+│   ⚪ Promotional bonus
+│   🔘 Refund for technical issue
+│   ⚪ Penalty
+│
+├── Notes:
+│   "Property boost failed due to server error.
+│    Refunding 10 coins."
+│
+└── [Confirm Adjustment]
+     │
+     │ POST /api/admin/users/12345/adjust-coins
+     ├──────────────────────►
+     {
+       userId: 12345,
+       action: "add",
+       amount: 10,
+       reason: "refund_technical",
+       notes: "Boost failure refund",
+       adminId: 999
+     }
+                             [Update Coin Balance]
+                             ├── Current: 0
+                             ├── Add: 10
+                             └── New: 10
+                                      │
+                                      ├──────────► UPDATE users
+                                      │            SET coin_balance = 
+                                      │            coin_balance + 10
+                                      │            WHERE user_id = 12345
+                                      │
+                             [Create Transaction]
+                                      │
+                                      ├──────────► INSERT INTO
+                                      │            coin_transactions
+                                      │            (user_id: 12345,
+                                      │             type: 'admin_credit',
+                                      │             amount: +10,
+                                      │             admin_id: 999,
+                                      │             description: '...')
+                                      │
+                             [Log Admin Action]
+                                      │
+                                      ├──────────► INSERT INTO admin_actions
+                                      │
+                             [Notify User]
+                             "10 coins added to your account"
+                                      │
+                                      ├──────────► INSERT INTO notifications
+                                      │
+     ◄────────────────────────┘
+     {
+       success: true,
+       newBalance: 10,
+       message: "10 coins added successfully"
+     }
+
+Admin Workflow 3: Payment & Transaction Management
+[Payments Tab]
+     │
+     │ GET /api/admin/payments?status=all&period=today
+     ├──────────────────────►
+                             [Fetch Transactions]
+                                      │
+                                      ├──────────► SELECT pt.*, u.full_name
+                                      │            FROM payment_transactions pt
+                                      │            JOIN users u
+                                      │            WHERE DATE(created_at) = CURDATE()
+                                      │            ORDER BY created_at DESC
+     ◄────────────────────────┘
+     │
+     ▼
+[Payment Transaction Table]
+┌────────────────────────────────────────────────────────────────┐
+│ ID      User         Package  Amount  Method  Status    Time   │
+├────────────────────────────────────────────────────────────────┤
+│ P_67890 Sita Sharma  Standard NPR200  Esewa  Completed 10:30  │
+│ P_67891 Ram Prasad   Premium  NPR350  Khalti  Completed 10:15  │
+│ P_67892 Hari KC      Starter  NPR100  Esewa  Failed    09:45  │
+│ P_67893 Maya Thapa   Standard NPR200  Khalti  Pending   09:30  │
+└────────────────────────────────────────────────────────────────┘
+     │
+     └── Admin clicks on Failed transaction (P_67892)
+          │
+          ▼
+[Transaction Details]
+├── Payment Info
+│   ├── Transaction ID: P_67892
+│   ├── User: Hari KC (#12348)
+│   ├── Package: Starter (10 coins)
+│   ├── Amount: NPR 100
+│   ├── Method: Esewa
+│   ├── Status: Failed ❌
+│   └── Created: Feb 4, 09:45 AM
+│
+├── Gateway Response
+│   {
+│     "status": "failed",
+│     "error": "insufficient_balance",
+│     "message": "Not enough balance in Esewa wallet"
+│   }
+│
+└── Admin Options
+    ├── [Mark as Completed] (if manual verification)
+    ├── [Issue Refund]
+    └── [Contact User]
+
+Admin Workflow 4: Analytics & Reports
+[Analytics Dashboard]
+     │
+     │ GET /api/admin/analytics?period=month
+     ├──────────────────────►
+                             [Generate Analytics]
+                                      │
+                                      ├──────────► Complex queries across
+                                      │            multiple tables
+     ◄────────────────────────┘
+     │
+     ▼
+┌─────────────────────────────────────────────────┐
+│  📊 PLATFORM ANALYTICS - FEBRUARY 2026          │
+├─────────────────────────────────────────────────┤
+│                                                 │
+│  USER METRICS                                   │
+│  ────────────                                   │
+│  New Users This Month:      1,234               │
+│  Active Users:              8,567               │
+│  Suspended Users:              12               │
+│  Churn Rate:                  2.3%              │
+│                                                 │
+│  PROPERTY METRICS                               │
+│  ────────────────                               │
+│  New Listings:                456               │
+│  Total Active:              4,231               │
+│  Approval Rate:             94.5%               │
+│  Avg. Time to Approve:     18 hours             │
+│                                                 │
+│  REVENUE METRICS                                │
+│  ───────────────                                │
+│  Total Revenue:      NPR 3,45,000               │
+│  Coin Sales:         NPR 2,98,500 (86%)        │
+│  Boost Revenue:      NPR   46,500 (14%)        │
+│  Avg. Transaction:   NPR     245                │
+│                                                 │
+│  COIN METRICS                                   │
+│  ────────────                                   │
+│  Coins Sold:            14,925                  │
+│  Coins Spent:           12,340                  │
+│  Active Coin Balance:    8,765                  │
+│  Most Popular Package:   Standard (42%)         │
+│                                                 │
+│  TOP PERFORMING PROPERTIES                      │
+│  ─────────────────────────                      │
+│  1. "3BHK Apartment, Thamel" - 567 views        │
+│  2. "Commercial Land, Butwal" - 445 views       │
+│  3. "2BHK House, Pokhara" - 389 views           │
+│                                                 │
+│  POPULAR LOCATIONS                              │
+│  ─────────────────                              │
+│  1. Kathmandu - 1,234 listings                  │
+│  2. Lalitpur - 567 listings                     │
+│  3. Pokhara - 345 listings                      │
+│                                                 │
+│  [Export PDF] [Export CSV] [Send Report]        │
+│                                                 │
+└─────────────────────────────────────────────────┘
+
+Admin Workflow 5: System Settings
+[Settings Tab]
+     │
+     │ GET /api/admin/settings
+     ├──────────────────────►
+                             [Fetch All Settings]
+                                      │
+                                      ├──────────► SELECT * FROM 
+                                      │            system_settings
+     ◄────────────────────────┘
+     │
+     ▼
+[System Settings Panel]
+┌─────────────────────────────────────────────────┐
+│  COIN PRICING                                   │
+│  ────────────                                   │
+│  List Property:        [5__] coins              │
+│  View Property:        [2__] coins              │
+│  Contact Owner:        [3__] coins              │
+│  Edit Property:        [2__] coins              │
+│  Refresh Listing:      [3__] coins              │
+│                                                 │
+│  Highlight Boost:      [10__] coins             │
+│  Featured Boost:       [15__] coins             │
+│  Premium Boost:        [20__] coins             │
+│  Boost Duration:       [7__] days               │
+│                                                 │
+│  COIN PACKAGES                                  │
+│  ─────────────                                  │
+│  Starter:   [10__] coins for NPR [100__]        │
+│  Standard:  [25__] coins for NPR [200__]        │
+│  Premium:   [55__] coins for NPR [350__]        │
+│  Enterprise:[120__] coins for NPR [600__]       │
+│                                                 │
+│  PLATFORM LIMITS                                │
+│  ───────────────                                │
+│  Max Images/Property:  [15__]                   │
+│  Property Expiry:      [90__] days              │
+│  Approval Deadline:    [48__] hours             │
+│  Signup Bonus:         [5__] coins              │
+│                                                 │
+│  MAINTENANCE                                    │
+│  ───────────                                    │
+│  Maintenance Mode:     ⚪ OFF  ⚪ ON            │
+│                                                 │
+│  [Save Changes]                                 │
+└─────────────────────────────────────────────────┘
+     │
+     └── Admin changes "List Property" from 5 to 4 coins
+         (Promotional offer)
+          │
+          │ PUT /api/admin/settings
+          ├──────────────────────►
+          {
+            settings: [
+              {
+                key: "list_property_cost",
+                value: "4",
+                updatedBy: 999
+              }
+            ]
+          }
+                             [Update Settings]
+                                      │
+                                      ├──────────► UPDATE system_settings
+                                      │            SET setting_value = '4',
+                                      │            updated_by = 999,
+                                      │            updated_at = NOW()
+                                      │            WHERE setting_key = 
+                                      │            'list_property_cost'
+                                      │
+                             [Log Change]
+                                      │
+                                      ├──────────► INSERT INTO admin_actions
+                                      │            (action_type: 'update_setting')
+                                      │
+                             [Clear Cache]
+                             └── Redis: DEL settings_cache
+                                      │
+     ◄────────────────────────┘
+     {
+       success: true,
+       message: "Settings updated successfully"
+     }
+
+COMPLETE SYSTEM SUMMARY
+How Everything Connects
+┌─────────────────────────────────────────────────┐
+│                                                 │
+│                 USER ACTIONS                    │
+│                                                 │
+│  Register → Gets 5 coins                        │
+│  Buy coins → Esewa/Khalti → Coins credited     │
+│  List property → 5 coins deducted               │
+│  View property → 2 coins deducted               │
+│  Contact owner → 3 coins deducted               │
+│  Boost property → 10-20 coins deducted          │
+│                                                 │
+│                      ↓                          │
+│                                                 │
+│              ADMIN OVERSIGHT                    │
+│                                                 │
+│  Approves properties (24-48hrs)                 │
+│  Monitors transactions                          │
+│  Manages users (suspend/activate)               │
+│  Adjusts coins (refunds/bonuses)                │
+│  Views analytics                                │
+│  Updates settings                               │
+│                                                 │
+│                      ↓                          │
+│                                                 │
+│              PLATFORM GROWTH                    │
+│                                                 │
+│  More users → More listings                     │
+│  More coins sold → More revenue                 │
+│  Better experience → More engagement            │
+│  Data insights → Better decisions               │
+│                                                 │
+└─────────────────────────────────────────────────┘
+
+This is the complete project description from a developer's perspective. The system is a simple, coin-based marketplace where:
+
+Users buy coins and use them for any platform action
+Properties get listed, viewed, and boosted using coins
+Payments happen via local gateways (Esewa/Khalti)
+Admins approve content, manage users, and monitor the platform
+Everyone benefits: Users get flexibility, platform gets revenue, market gets transparency

@@ -1,0 +1,17 @@
+{
+  "name": "realestate-nepal",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Coin-based real estate marketplace for Nepal",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "echo web app not initialized yet",
+    "dev:api": "echo api app not initialized yet",
+    "build": "echo build pipeline not initialized yet",
+    "test": "echo tests not initialized yet"
+  }
+}
+
